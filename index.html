@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Адаптивный дизайн</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #ff7b00;
+            color: #333;
+            transition: all 0.3s ease;
+            min-height: 100vh;
+            padding-top: 80px;
+        }
+
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        /* Стили для панели в разных режимах */
+        body.pc header {
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.95);
+        }
+
+        body.laptop header {
+            padding: 15px;
+            background-color: rgba(245, 245, 245, 0.95);
+        }
+
+        body.tablet header {
+            padding: 12px;
+            background-color: rgba(240, 240, 240, 0.95);
+        }
+
+        body.phone-horizontal header {
+            padding: 10px;
+            background-color: rgba(235, 235, 235, 0.95);
+        }
+
+        body.phone-vertical header {
+            padding: 8px;
+            background-color: rgba(230, 230, 230, 0.95);
+        }
+
+        .device-selector {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        body.pc .device-selector {
+            gap: 10px;
+        }
+
+        body.laptop .device-selector {
+            gap: 8px;
+        }
+
+        body.tablet .device-selector {
+            gap: 6px;
+        }
+
+        body.phone-horizontal .device-selector {
+            gap: 5px;
+        }
+
+        body.phone-vertical .device-selector {
+            gap: 4px;
+        }
+
+        .device-btn {
+            padding: 10px 15px;
+            border: none;
+            border-radius: 5px;
+            background-color: #e0e0e0;
+            cursor: pointer;
+            transition: all 0.2s;
+            font-weight: 500;
+        }
+
+        body.pc .device-btn {
+            padding: 10px 15px;
+            font-size: 1rem;
+        }
+
+        body.laptop .device-btn {
+            padding: 9px 14px;
+            font-size: 0.95rem;
+        }
+
+        body.tablet .device-btn {
+            padding: 8px 12px;
+            font-size: 0.9rem;
+        }
+
+        body.phone-horizontal .device-btn {
+            padding: 7px 10px;
+            font-size: 0.85rem;
+        }
+
+        body.phone-vertical .device-btn {
+            padding: 6px 8px;
+            font-size: 0.8rem;
+        }
+
+        .device-btn:hover {
+            background-color: #d0d0d0;
+        }
+
+        .device-btn.active {
+            background-color: #ff7b00;
+            color: white;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 80px 20px;
+            color: white;
+            margin-bottom: 40px;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 20px;
+            letter-spacing: 2px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto;
+            line-height: 1.6;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .features {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            justify-content: center;
+            margin-bottom: 60px;
+        }
+
+        .feature-box {
+            flex: 1 1 300px;
+            max-width: 350px;
+            background-color: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+
+        .feature-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #ffcc00;
+            margin-bottom: 15px;
+        }
+
+        .feature-box h3 {
+            font-size: 1.5rem;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+        .feature-box p {
+            line-height: 1.6;
+            color: #666;
+            margin-bottom: 20px;
+        }
+
+        .learn-more {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: transparent;
+            color: #333;
+            border: 2px solid #ffcc00;
+            border-radius: 5px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: all 0.3s;
+            margin-top: auto;
+        }
+
+        .learn-more:hover {
+            background-color: #ffcc00;
+            color: #333;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: rgba(0, 0, 0, 0.7);
+            color: white;
+            margin-top: 40px;
+        }
+
+        body.pc {
+            max-width: 100%;
+        }
+
+        body.laptop {
+            max-width: 1200px;
+            margin: 0 auto;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+        }
+
+        body.tablet {
+            max-width: 768px;
+            margin: 0 auto;
+            box-shadow: 0 0 15px rgba(0,0,0,0.1);
+        }
+
+        body.phone-horizontal {
+            max-width: 667px;
+            margin: 0 auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        body.phone-vertical {
+            max-width: 375px;
+            margin: 0 auto;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        /* Адаптивность для мобильных устройств */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.5rem;
+            }
+            
+            .feature-number {
+                font-size: 2.5rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            body {
+                padding-top: 70px;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero {
+                padding: 50px 20px;
+            }
+            
+            .feature-number {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body class="pc">
+    <header>
+        <div class="device-selector">
+            <button class="device-btn active" data-device="pc">ПК</button>
+            <button class="device-btn" data-device="laptop">Ноутбук</button>
+            <button class="device-btn" data-device="tablet">Планшет</button>
+            <button class="device-btn" data-device="phone-horizontal">Телефон (гориз.)</button>
+            <button class="device-btn" data-device="phone-vertical">Телефон (верт.)</button>
+        </div>
+    </header>
+
+    <section class="hero">
+        <h1>Design and Development</h1>
+    </section>
+
+    <div class="container">
+        <div class="features">
+            <div class="feature-box">
+                <div class="feature-number">01</div>
+                <p>Click to select the text box. Click again or double click to start editing the text. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+                <a href="#" class="learn-more">LEARN MORE</a>
+            </div>
+            <div class="feature-box">
+                <div class="feature-number">02</div>
+                <p>Click to select the text box. Click again or double click to start editing the text. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+                <a href="#" class="learn-more">LEARN MORE</a>
+            </div>
+            <div class="feature-box">
+                <div class="feature-number">03</div>
+                <p>Click to select the text box. Click again or double click to start editing the text. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+                <a href="#" class="learn-more">LEARN MORE</a>
+            </div>
+            <div class="feature-box">
+                <div class="feature-number">04</div>
+                <p>Click to select the text box. Click again or double click to start editing the text. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+                <a href="#" class="learn-more">LEARN MORE</a>
+            </div>
+            <div class="feature-box">
+                <div class="feature-number">05</div>
+                <p>Click to select the text box. Click again or double click to start editing the text. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+                <a href="#" class="learn-more">LEARN MORE</a>
+            </div>
+            <div class="feature-box">
+                <div class="feature-number">06</div>
+                <p>Click to select the text box. Click again or double click to start editing the text. Duis aute irure dolor in reprehenderit in voluptate velit esse cillum dolore eu fugiat nulla pariatur.</p>
+                <a href="#" class="learn-more">LEARN MORE</a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2023 Design and Development. Макаров сделал. Все права защищены.</p>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const deviceButtons = document.querySelectorAll('.device-btn');
+            
+            deviceButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    deviceButtons.forEach(btn => btn.classList.remove('active'));
+                    
+                    this.classList.add('active');
+                    
+                    const device = this.getAttribute('data-device');
+                    
+                    document.body.className = '';
+                    
+                    document.body.classList.add(device);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
